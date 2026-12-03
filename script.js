@@ -22,13 +22,50 @@ chips.forEach(c => {
 auto();
 
 /* nav claro sobre fundos claros */
-const navEl = $('#nav'), hero = $('.hero'), foot = $('footer');
-function navTheme() {
-  const h = hero.getBoundingClientRect().bottom, f = foot.getBoundingClientRect().top;
-  navEl.classList.toggle('light', h < 50 && f > 50);
+const navEl = $('#nav'), hero = $('.hero'), after = $('.after'), foot = $('footer');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+/* divide um texto em palavras, mantendo <em> */
+function splitWords(el) {
+  let i = 0;
+  const walk = (node, parent) => {
+    node.childNodes.forEach(n => {
+      if (n.nodeType === 3) {
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { parent.appendChild(document.createTextNode(' ')); return; }
+          const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--i', i++); s.textContent = t; parent.appendChild(s);
+        });
+      } else if (n.nodeName === 'BR') parent.appendChild(n.cloneNode());
+      else { const c = n.cloneNode(false); parent.appendChild(c); walk(n, c); }
+    });
+  };
+  const copy = el.cloneNode(false); walk(el, copy); el.innerHTML = copy.innerHTML;
 }
-addEventListener('scroll', navTheme, { passive: true });
-navTheme();
+splitWords($('.hero h1'));
+const st = $('.statement h2'); splitWords(st);
+const words = $$('.w', st);
+
+/* efeito de scroll: hero encolhe sob a página; frase revela palavra a palavra */
+let tick = false;
+function onScroll() {
+  tick = false;
+  const vh = innerHeight, p = clamp(scrollY / vh);
+  hero.style.setProperty('--p', p.toFixed(3));
+  hero.style.transform = `scale(${1 - p * .08})`;
+  hero.style.borderRadius = `${p * 28}px`;
+  const r = st.getBoundingClientRect();
+  const prog = clamp((vh * .85 - r.top) / (r.height + vh * .35));
+  words.forEach((w, k) => {
+    const a = clamp(prog * (words.length + 3) - k);
+    w.style.opacity = (.12 + .88 * a).toFixed(2);
+    w.style.filter = a < 1 ? `blur(${((1 - a) * 5).toFixed(1)}px)` : 'none';
+  });
+  navEl.classList.toggle('light', after.getBoundingClientRect().top < 50 && foot.getBoundingClientRect().top > 50);
+}
+addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+addEventListener('resize', onScroll);
+onScroll();
 
 /* menu mobile */
 const burger = $('#burger');

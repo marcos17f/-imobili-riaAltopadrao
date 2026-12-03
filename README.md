@@ -26,8 +26,8 @@ img/         40 fotos de imóveis (casas, apartamentos, interiores, lazer)
 
 | Seção | Descrição |
 |-------|-----------|
-| Hero | Foto em tela cheia; os botões (Lazer, Casas, Apartamentos, Interiores) trocam a foto e a legenda; também troca sozinha a cada 6 s |
-| Quem somos | Declaração e números reais do perfil (CRECI, seguidores, cidade) |
+| Hero | Entrada animada (zoom e título palavra por palavra); ao rolar, encolhe com cantos arredondados enquanto a página clara sobe por cima. Foto em tela cheia; os botões (Lazer, Casas, Apartamentos, Interiores) trocam a foto e a legenda; também troca sozinha a cada 6 s |
+| Quem somos | Frase que aparece palavra por palavra ao rolar e números reais do perfil (CRECI, seguidores, cidade) |
 | Curadoria | Foto grande com cartão sobreposto e link para o portfólio |
 | Estilo de vida | Dois cartões (interiores e lazer) |
 | Portfólio | Mosaico com filtros por categoria e visualização ampliada (lightbox) |
